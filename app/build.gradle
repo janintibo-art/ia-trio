@@ -7,10 +7,10 @@ android {
     compileSdk 34
     signingConfigs {
         release {
-            storeFile file('iatrio.keystore')
-            storePassword 'iatrio2026'
-            keyAlias 'iatrio'
-            keyPassword 'iatrio2026'
+            storeFile file(System.getenv('SIGNING_KEYSTORE') ?: 'cle-absente.jks')
+            storePassword System.getenv('SIGNING_PASSWORD')
+            keyAlias 'cle'
+            keyPassword System.getenv('SIGNING_PASSWORD')
         }
     }
     buildTypes {
